@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ Hàng - DrinkShop</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍹</text></svg>">
+</head>
+<body class="bg-gray-50">
+  
+  <nav class="ds-navbar fixed w-full top-0 z-50">
+    <div class="container mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+   
+        <a href="index.html" class="text-2xl font-bold text-white flex gap-3 items-center">
+        <img src="/images/logo.jpg" class="h-12 rounded-full w-12" alt=""> DrinkShop
+        </a>
+
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="ds-nav-link active text-white flow-y pb-1 hover:text-purple-500 font-medium">Trang chủ</a>
+          <a href="products.html" class="ds-nav-link text-white flow-y pb-1 hover:text-purple-500 font-medium">Sản phẩm</a>
+          <a href="about.html" class="ds-nav-link text-white flow-y pb-1 hover:text-purple-500 font-medium">Giới thiệu</a>
+          <a href="contact.html" class="ds-nav-link text-white flow-y pb-1 hover:text-purple-500 font-medium">Liên hệ</a>
+        </div>
+
+        <div class="flex items-center space-x-4">
+        
+          <a href="cart.html" class="relative">
+            <svg class="w-6 h-6 text-white flow-y hover:text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+            <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+          </a>
+
+     
+          <div id="auth-container" class="hidden md:block">
+   
+          </div>
+
+        
+          <button onclick="toggleMobileMenu()" class="md:hidden text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+ 
+      <div id="mobile-menu" class="ds-mobile-menu md:hidden mt-4">
+        <div class="flex flex-col space-y-4">
+          <a href="index.html" class="text-white hover:text-purple-600 font-medium">Trang chủ</a>
+          <a href="products.html" class="text-white hover:text-purple-600 font-medium">Sản phẩm</a>
+          <a href="about.html" class="text-white hover:text-purple-600 font-medium">Giới thiệu</a>
+          <a href="contact.html" class="text-white hover:text-purple-600 font-medium">Liên hệ</a>
+          <div class="pt-4 border-t border-gray-200">
+            <a href="login.html" class="block text-white hover:text-purple-600 font-medium mb-2">Đăng nhập</a>
+            <a href="register.html" class="block bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-center">Đăng ký</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <section class="bg-gradient-to-r from-green-600 to-yellow-500 pt-32 pb-20 text-white relative">
+    <div class="container mx-auto px-4">
+      <h1 class="text-4xl md:text-5xl font-bold text-center mb-4 ds-fade-in">Giỏ Hàng Của Bạn</h1>
+      <p class="text-center text-lg text-white/90 ds-fade-in">Xem lại các sản phẩm đã chọn</p>
+    </div>
+  </section>
+
+
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid lg:grid-cols-3 gap-8">
+  
+        <div class="lg:col-span-2">
+          <div class="bg-white rounded-xl shadow-sm p-6">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">Sản Phẩm Trong Giỏ</h2>
+            <div id="cart-items">
+             
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1">
+          <div class="bg-white rounded-xl shadow-sm p-6 sticky top-24">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">Tổng Đơn Hàng</h2>
+            
+            <div class="space-y-4 mb-6">
+              <div class="flex justify-between text-gray-600">
+                <span>Tạm tính:</span>
+                <span id="cart-subtotal" class="font-semibold">0₫</span>
+              </div>
+              <div class="flex justify-between text-gray-600">
+                <span>Phí vận chuyển:</span>
+                <span id="cart-shipping" class="font-semibold">30.000₫</span>
+              </div>
+              <div class="border-t pt-4 flex justify-between text-xl font-bold text-gray-800">
+                <span>Tổng cộng:</span>
+                <span id="cart-total" class="text-green-600">0₫</span>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <button onclick="proceedToCheckout()" 
+                      class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition">
+                Tiến Hành Thanh Toán
+              </button>
+              <a href="products.html" 
+                 class="block w-full text-center border-2 border-gray-300 text-gray-700 py-3 rounded-lg font-bold hover:bg-gray-50 transition">
+                Tiếp Tục Mua Sắm
+              </a>
+            </div>
+
+            <!-- Promo Code -->
+            <div class="mt-6 pt-6 border-t">
+              <h3 class="font-semibold mb-3 text-gray-800">Mã Giảm Giá</h3>
+              <div class="flex space-x-2">
+                <input type="text" placeholder="Nhập mã..." 
+                       class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500">
+                <button class="bg-gray-800 text-white px-6 py-2 rounded-lg font-bold hover:bg-gray-900 transition">
+                  Áp Dụng
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-6 border-t">
+              <h3 class="font-semibold mb-3 text-gray-800">Phương Thức Thanh Toán</h3>
+              <div class="flex space-x-2">
+                <div class="flex-1 bg-gray-100 p-2 rounded text-center text-xs font-bold text-gray-600">VISA</div>
+                <div class="flex-1 bg-gray-100 p-2 rounded text-center text-xs font-bold text-gray-600">MasterCard</div>
+                <div class="flex-1 bg-gray-100 p-2 rounded text-center text-xs font-bold text-gray-600">MoMo</div>
+                <div class="flex-1 bg-gray-100 p-2 rounded text-center text-xs font-bold text-gray-600">ZaloPay</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <footer class="footer py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4 text-white">DrinkShop</h3>
+          <p class="text-gray-400">Cửa hàng đồ uống trực tuyến uy tín, chất lượng cao với đa dạng sản phẩm.</p>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-4 text-white">Liên Kết</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="index.html" class="hover:text-green-400">Trang chủ</a></li>
+            <li><a href="products.html" class="hover:text-green-400">Sản phẩm</a></li>
+            <li><a href="about.html" class="hover:text-green-400">Giới thiệu</a></li>
+            <li><a href="contact.html" class="hover:text-green-400">Liên hệ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-4 text-white">Hỗ Trợ</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-green-400">Chính sách đổi trả</a></li>
+            <li><a href="#" class="hover:text-green-400">Chính sách vận chuyển</a></li>
+            <li><a href="#" class="hover:text-green-400">Hướng dẫn đặt hàng</a></li>
+            <li><a href="#" class="hover:text-green-400">Câu hỏi thường gặp</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-4 text-white">Liên Hệ</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li>📍 182 Lê Duẩn, thành phố Vinh,Nghệ An.</li>
+            <li>📞 034.742.5997</li>
+            <li>✉️ contact@drinkshop.vn</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+        <p>&copy; 2025 DrinkShop. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/customeTheme.js"></script>
+  
+  <script>
+    // Khởi tạo trang
+    document.addEventListener('DOMContentLoaded', function() {
+      loadCart();
+    });
+
+    // Load và hiển thị giỏ hàng
+    function loadCart() {
+      renderCart('cart-items');
+      updateCartSummary();
+    }
+
+    // Tiến hành thanh toán
+    function proceedToCheckout() {
+      const cart = getCart();
+      
+      if (cart.length === 0) {
+        showToast('Giỏ hàng trống! Vui lòng thêm sản phẩm.', 'warning');
+        return;
+      }
+
+      // Kiểm tra đăng nhập
+      if (!isLoggedIn()) {
+        if (confirm('Bạn cần đăng nhập để tiếp tục thanh toán. Chuyển đến trang đăng nhập?')) {
+          // Lưu URL hiện tại để quay lại sau khi đăng nhập
+          sessionStorage.setItem('redirectAfterLogin', 'checkout.html');
+          window.location.href = 'login.html';
+        }
+        return;
+      }
+
+      // Chuyển đến trang thanh toán
+      window.location.href = 'checkout.html';
+    }
+  </script>
+</body>
+</html>
